@@ -20,7 +20,7 @@ test('all 58 original public URLs keep their status, canonical and language alte
 });
 
 for (const lang of ['tr', 'en']) {
-    test(`${lang}: AIA preserves the product URL, invoice focus and enquiry context`, async ({ page }) => {
+    test(`${lang}: MAI preserves the product URL, invoice focus and enquiry context`, async ({ page }) => {
         await page.goto(`/${lang}`);
         await expect(page.locator('main')).not.toContainText(/müşteri sisteminde canlı|temsili gösterim|not yet live|illustrative diagram/i);
         await expect(page.locator('main h1')).toHaveText(lang === 'tr'
@@ -32,16 +32,18 @@ for (const lang of ['tr', 'en']) {
         const apd = page.locator('main').getByRole('link', { name: lang === 'tr' ? 'M·AI’ı inceleyin' : 'Explore M·AI', exact: true });
         await apd.click();
         await expect(page).toHaveURL(new RegExp(`/${lang}/products/apd$`));
-        await expect(page.locator('header').getByRole('img', { name: 'AIA', exact: true })).toBeVisible();
-        await expect(page.locator('footer').getByRole('link', { name: /^AIA ·/ })).toBeVisible();
-        await expect(page.locator('body')).not.toContainText('M·AI');
-        await expect(page.locator('main')).toContainText(lang === 'tr' ? 'İlk odağımız gelen fatura işleme' : 'Our first focus is incoming invoice processing');
+        await expect(page.locator('header').getByRole('link', { name: 'MAI', exact: true })).toBeVisible();
+        await expect(page.locator('footer').getByRole('link', { name: /^MAI ·/ })).toBeVisible();
+        await expect(page.locator('body')).not.toContainText(/M·AI|\bAIA\b/);
+        await expect(page.locator('main')).toContainText(lang === 'tr' ? 'Gelen faturadan SAP kaydına.' : 'From incoming invoice to SAP posting.');
         await expect(page.locator('main')).not.toContainText(/müşteri sisteminde canlı|temsili gösterim|Kontrolleri kurgulamak|not yet live|illustrative diagram|Design the controls/i);
         await expect(page.locator('main')).not.toContainText(/ISO 27001|SOC 2|99.9|Sıfır Hatayla|Zero Errors/);
-        await page.getByRole('link', { name: lang === 'tr' ? 'AIA için görüşelim' : 'Discuss AIA', exact: true }).click();
+        await expect(page).toHaveTitle(/^MAI \|/);
+        await expect(page.locator('main figure')).toContainText(lang === 'tr' ? 'Örnek veri' : 'Sample data');
+        await page.getByRole('link', { name: lang === 'tr' ? 'MAI hakkında görüşelim' : 'Talk to us about MAI', exact: true }).click();
         await expect(page.locator('#contact-form')).toBeInViewport();
         await expect(page.locator('input[name="topic"]')).toHaveValue('apd');
-        await expect(page.locator('textarea[name="message"]')).toHaveValue(/AIA/);
+        await expect(page.locator('textarea[name="message"]')).toHaveValue(/MAI/);
     });
     test(`${lang}: header keeps all 24 service links and does not overflow`, async ({ page }) => {
         await page.setViewportSize({ width: 1100, height: 800 });

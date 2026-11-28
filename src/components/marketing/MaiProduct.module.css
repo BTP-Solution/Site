@@ -1,0 +1,24 @@
+.signature { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0 0 22px; color: #53647a; font-size: 13px; }
+.signature strong { color: #3463ac; font-size: 30px; font-weight: 750; letter-spacing: -.05em; line-height: 1; }
+.signature span { border-left: 1px solid #cad7e6; padding-left: 16px; }
+.example { min-width: 0; width: 100%; max-width: 580px; justify-self: center; margin: 0; padding: clamp(16px, 3vw, 32px); border-radius: 14px; background: #142b4a; color: #fff; box-shadow: 0 20px 44px #142b4a22; }
+.exampleTop { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: #c8d9f0; font-size: 11px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+.invoice { display: flex; align-items: center; gap: 14px; padding: 18px; margin-top: 18px; border: 1px solid #4b627e; border-radius: 8px; }
+.invoice svg, .review svg { flex-shrink: 0; color: #aed2ff; }
+.invoice strong, .invoice span { display: block; }
+.invoice strong { font-size: 16px; font-weight: 650; }
+.invoice span { margin-top: 4px; font-size: 13px; color: #c8d9f0; }
+.suggestion { margin-top: 12px; border-radius: 8px; background: #f0f5fb; color: #142b4a; padding: 16px 18px; }
+.suggestion p { display: flex; align-items: center; gap: 8px; color: #244e87; font-size: 13px; font-weight: 700; }
+.suggestion dl { margin-top: 12px; display: grid; gap: 8px; }
+.suggestion dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px; align-items: baseline; }
+.suggestion dt, .suggestion dd { font-size: 13px; line-height: 1.4; }
+.suggestion dt { color: #53647a; }
+.suggestion dd { font-weight: 650; }
+.review { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 13px; font-weight: 600; }
+.example figcaption { margin-top: 12px; color: #c8d9f0; font-size: 11px; line-height: 1.5; }
+.anchor { scroll-margin-top: 80px; }
+
+@media (max-width: 359px) {
+    .suggestion dl > div { grid-template-columns: 1fr; gap: 3px; }
+}
