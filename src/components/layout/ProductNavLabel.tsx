@@ -7,7 +7,7 @@ export default function ProductNavLabel({ lang, wordmark = false }: { lang: stri
     const pathname = usePathname();
     const isHome = pathname === `/${lang}`;
     const isProduct = pathname === `/${lang}/products/apd`;
-    const name = isHome ? 'M·AI' : isProduct ? 'MAI' : 'AIA';
+    const name = isHome || isProduct ? 'M·AI' : 'AIA';
     if (wordmark) return isHome || isProduct ? <span>{name}</span> : <AiaWordmark />;
     return <>{name} · {lang === 'en' ? 'Invoice Automation' : 'Fatura Otomasyonu'}</>;
 }

@@ -7,11 +7,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         lang,
         path: '/products/apd',
         title: lang === 'tr'
-            ? 'MAI | SAP için Yapay Zekâ Destekli Fatura Otomasyonu'
-            : 'MAI | AI-Powered Invoice Automation for SAP',
+            ? 'M·AI | SAP için Yapay Zekâ Destekli Fatura Otomasyonu'
+            : 'M·AI | AI-Powered Invoice Automation for SAP',
         description: lang === 'tr'
-            ? 'MAI, gelen faturaları şirketinize özel yapay zekâyla SAP kaydına hazırlar. Önerileri inceleyin ve kaydı muhasebe ekibinizin kontrolünde tamamlayın.'
-            : 'MAI prepares incoming invoices for SAP using AI tailored to your company. Your accounting team reviews the suggestions and completes the posting.',
+            ? 'M·AI, gelen faturaları şirketinize özel yapay zekâyla SAP kaydına hazırlar. Önerileri inceleyin ve kaydı muhasebe ekibinizin kontrolünde tamamlayın.'
+            : 'M·AI prepares incoming invoices for SAP using AI tailored to your company. Your accounting team reviews the suggestions and completes the posting.',
     });
 }
 
